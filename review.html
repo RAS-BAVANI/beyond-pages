@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Review</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Book Review Blog</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="discussion.html">Discussion</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Book Title 1</h2>
+    <p>Detailed review of the book goes here...</p>
+
+    <section class="comments">
+      <h3>Comments</h3>
+      <div id="comment-list"></div>
+      <textarea id="comment-input" placeholder="Write a comment..."></textarea>
+      <button onclick="addComment()">Post Comment</button>
+    </section>
+  </main>
+
+  <script>
+    const commentList = document.getElementById('comment-list');
+
+    function addComment() {
+      const input = document.getElementById('comment-input');
+      if(input.value.trim() !== "") {
+        const comment = document.createElement('p');
+        comment.textContent = input.value;
+        commentList.appendChild(comment);
+        input.value = "";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discussion Forum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Book Review Blog</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="discussion.html">Discussion</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Discussion Forum</h2>
+    <div id="discussion-list"></div>
+    <textarea id="discussion-input" placeholder="Start a discussion..."></textarea>
+    <button onclick="addDiscussion()">Post</button>
+  </main>
+
+  <script>
+    const discussionList = document.getElementById('discussion-list');
+
+    function addDiscussion() {
+      const input = document.getElementById('discussion-input');
+      if(input.value.trim() !== "") {
+        const post = document.createElement('p');
+        post.textContent = input.value;
+        discussionList.appendChild(post);
+        input.value = "";
+      }
+    }
+  </script>
+</body>
+</html>
